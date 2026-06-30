@@ -1,0 +1,309 @@
+{
+  "candidate_id": "3bb2b41383a121e5b0f753f53eef3281943979803dc742fc74ae0d63ddb7763b",
+  "full_name": "Nitish R",
+  "emails": [
+    "nitishrajendran.work@gmail.com"
+  ],
+  "phones": [
+    "+919543696611"
+  ],
+  "location": {
+    "city": "Coimbatore",
+    "region": "Tamil Nadu",
+    "country": "IN"
+  },
+  "links": {
+    "linkedin": null,
+    "github": null,
+    "portfolio": null,
+    "other": []
+  },
+  "headline": null,
+  "years_experience": 0.1,
+  "skills": [
+    {
+      "name": "Python",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "TensorFlow",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "BERT",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "React",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Docker",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Git",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "ResNet",
+      "confidence": 0.48,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "confidence": 0.48,
+      "sources": [
+        "resume_pdf"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Sri Ramakrishna Hospital",
+      "title": "Data Analyst Intern",
+      "start": "2025-08",
+      "end": "2025-09",
+      "summary": null
+    }
+  ],
+  "education": [],
+  "provenance": [
+    {
+      "field": "email",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "nitishrajendran.work@gmail.com",
+      "normalized_value": "nitishrajendran.work@gmail.com"
+    },
+    {
+      "field": "email",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "nitishrajendran.work@gmail.com",
+      "normalized_value": "nitishrajendran.work@gmail.com"
+    },
+    {
+      "field": "experience",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Data Analyst Intern",
+      "normalized_value": "Data Analyst Intern"
+    },
+    {
+      "field": "experience",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Sri Ramakrishna Hospital",
+      "normalized_value": "Sri Ramakrishna Hospital"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Aug 2025",
+      "normalized_value": "2025-08"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Sep 2025",
+      "normalized_value": "2025-09"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "Data Analyst Intern",
+      "normalized_value": "Data Analyst Intern"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "Sri Ramakrishna Hospital",
+      "normalized_value": "Sri Ramakrishna Hospital"
+    },
+    {
+      "field": "full_name",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Nitish R",
+      "normalized_value": "Nitish R"
+    },
+    {
+      "field": "full_name",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "NITISH R",
+      "normalized_value": "Nitish R"
+    },
+    {
+      "field": "location",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Coimbatore, India",
+      "normalized_value": {
+        "city": "Coimbatore",
+        "region": "Tamil Nadu",
+        "country": "IN"
+      }
+    },
+    {
+      "field": "phone",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "+91 9543696611",
+      "normalized_value": "+919543696611"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Python",
+      "normalized_value": "Python"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "TensorFlow",
+      "normalized_value": "TensorFlow"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "BERT",
+      "normalized_value": "BERT"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "Python",
+      "normalized_value": "Python"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "TensorFlow",
+      "normalized_value": "TensorFlow"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "BERT",
+      "normalized_value": "BERT"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "React",
+      "normalized_value": "React"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Docker",
+      "normalized_value": "Docker"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Git",
+      "normalized_value": "Git"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "Python",
+      "normalized_value": "Python"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "TensorFlow",
+      "normalized_value": "TensorFlow"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "BERT",
+      "normalized_value": "BERT"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "ResNet",
+      "normalized_value": "ResNet"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "PostgreSQL",
+      "normalized_value": "PostgreSQL"
+    }
+  ],
+  "overall_confidence": 0.9467
+}

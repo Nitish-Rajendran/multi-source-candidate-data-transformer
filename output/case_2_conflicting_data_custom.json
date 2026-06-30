@@ -1,0 +1,36 @@
+{
+  "full_name": "Nitish R",
+  "full_name_confidence": 1.0,
+  "primary_email": "nitishrajendran.work@gmail.com",
+  "phone": "+919543696611",
+  "phone_confidence": 1.0,
+  "company": null,
+  "title": null,
+  "location": {
+    "city": "Coimbatore",
+    "country": "IN"
+  },
+  "skills": [
+    "Python",
+    "Machine Learning",
+    "TensorFlow",
+    "Docker",
+    "Java",
+    "JavaScript",
+    "SQL",
+    "C++",
+    "Bash",
+    "BERT",
+    "Natural Language Processing",
+    "Computer Vision",
+    "YOLO",
+    "React",
+    "Flask",
+    "Node.js",
+    "REST APIs",
+    "Git",
+    "PostgreSQL"
+  ],
+  "years_experience": 0.2,
+  "overall_confidence": 0.9543
+}

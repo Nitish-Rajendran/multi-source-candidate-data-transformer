@@ -1,0 +1,300 @@
+{
+  "candidate_id": "3bb2b41383a121e5b0f753f53eef3281943979803dc742fc74ae0d63ddb7763b",
+  "full_name": "Nitish R",
+  "emails": [
+    "nitishrajendran.work@gmail.com"
+  ],
+  "phones": [
+    "+919543696611"
+  ],
+  "location": {
+    "city": "Coimbatore",
+    "region": "Tamil Nadu",
+    "country": "IN"
+  },
+  "links": {
+    "linkedin": null,
+    "github": null,
+    "portfolio": null,
+    "other": []
+  },
+  "headline": null,
+  "years_experience": null,
+  "skills": [
+    {
+      "name": "Python",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "TensorFlow",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "BERT",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "React",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "Node.js",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "Docker",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "Git",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "YOLO",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "Flask",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "SQL",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "Machine Learning",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "Natural Language Processing",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    },
+    {
+      "name": "Computer Vision",
+      "confidence": 1.0,
+      "sources": [
+        "csv"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Sri Ramakrishna Hospital",
+      "title": "Data Analyst Intern",
+      "start": null,
+      "end": null,
+      "summary": null
+    }
+  ],
+  "education": [],
+  "provenance": [
+    {
+      "field": "email",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "nitishrajendran.work@gmail.com",
+      "normalized_value": "nitishrajendran.work@gmail.com"
+    },
+    {
+      "field": "experience",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Data Analyst Intern",
+      "normalized_value": "Data Analyst Intern"
+    },
+    {
+      "field": "experience",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Sri Ramakrishna Hospital",
+      "normalized_value": "Sri Ramakrishna Hospital"
+    },
+    {
+      "field": "full_name",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Nitish R",
+      "normalized_value": "Nitish R"
+    },
+    {
+      "field": "location",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Coimbatore, Tamil Nadu, India",
+      "normalized_value": {
+        "city": "Coimbatore",
+        "region": "Tamil Nadu",
+        "country": "IN"
+      }
+    },
+    {
+      "field": "phone",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "+91 9543696611",
+      "normalized_value": "+919543696611"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Python",
+      "normalized_value": "Python"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "TensorFlow",
+      "normalized_value": "TensorFlow"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "BERT",
+      "normalized_value": "BERT"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "React",
+      "normalized_value": "React"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Node.js",
+      "normalized_value": "Node.js"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "PostgreSQL",
+      "normalized_value": "PostgreSQL"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Docker",
+      "normalized_value": "Docker"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Git",
+      "normalized_value": "Git"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "YOLO",
+      "normalized_value": "YOLO"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Flask",
+      "normalized_value": "Flask"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "SQL",
+      "normalized_value": "SQL"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Machine Learning",
+      "normalized_value": "Machine Learning"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "NLP",
+      "normalized_value": "Natural Language Processing"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Computer Vision",
+      "normalized_value": "Computer Vision"
+    }
+  ],
+  "overall_confidence": 1.0
+}
