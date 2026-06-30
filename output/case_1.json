@@ -1,0 +1,835 @@
+{
+  "candidate_id": "3bb2b41383a121e5b0f753f53eef3281943979803dc742fc74ae0d63ddb7763b",
+  "full_name": "Nitish R",
+  "emails": [
+    "nitishrajendran.work@gmail.com"
+  ],
+  "phones": [
+    "+919543696611"
+  ],
+  "location": {
+    "city": "Coimbatore",
+    "region": "Tamil Nadu",
+    "country": "IN"
+  },
+  "links": {
+    "linkedin": "https://linkedin.com/in/nitish--rajendran",
+    "github": "https://github.com/Nitish-Rajendran",
+    "portfolio": null,
+    "other": []
+  },
+  "headline": null,
+  "years_experience": 0.2,
+  "skills": [
+    {
+      "name": "Python",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "TensorFlow",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "BERT",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "React",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "Node.js",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "Docker",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "Git",
+      "confidence": 1.0,
+      "sources": [
+        "resume_pdf",
+        "csv"
+      ]
+    },
+    {
+      "name": "Java",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "SQL",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "C++",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Bash",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "ResNet",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Natural Language Processing",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Computer Vision",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "YOLO",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Redux",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Flask",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "REST APIs",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Webpack",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Streamlit",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Postman",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Ansible",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "AWS S3",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Edge Deployment",
+      "confidence": 0.68,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Self-hosted",
+      "confidence": 0.48,
+      "sources": [
+        "resume_pdf"
+      ]
+    },
+    {
+      "name": "Large Language Models",
+      "confidence": 0.48,
+      "sources": [
+        "resume_pdf"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Sri Ramakrishna Hospital",
+      "title": "Data Analyst Intern",
+      "start": "2025-08",
+      "end": "2025-09",
+      "summary": null
+    },
+    {
+      "company": "Benchmarrk",
+      "title": "Software Engineering Intern",
+      "start": "2024-12",
+      "end": "2025-01",
+      "summary": null
+    },
+    {
+      "company": "Nexoris Solutions",
+      "title": "Backend Development Intern",
+      "start": "2024-06",
+      "end": "2024-06",
+      "summary": null
+    }
+  ],
+  "education": [
+    {
+      "institution": "Information Technology",
+      "degree": "B.Tech",
+      "field": "Information Technology",
+      "end_year": null
+    }
+  ],
+  "provenance": [
+    {
+      "field": "education_degree",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "B.Tech - Information Technology",
+      "normalized_value": "B.Tech - Information Technology"
+    },
+    {
+      "field": "education_institution",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "Expected May 2027 CGPA: 8.53 / 10.0",
+      "normalized_value": "Expected May 2027 CGPA: 8.53 / 10.0"
+    },
+    {
+      "field": "email",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "nitishrajendran.work@gmail.com",
+      "normalized_value": "nitishrajendran.work@gmail.com"
+    },
+    {
+      "field": "email",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "nitishrajendran.work@gmail.com",
+      "normalized_value": "nitishrajendran.work@gmail.com"
+    },
+    {
+      "field": "experience",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Data Analyst Intern",
+      "normalized_value": "Data Analyst Intern"
+    },
+    {
+      "field": "experience",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Sri Ramakrishna Hospital",
+      "normalized_value": "Sri Ramakrishna Hospital"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Aug 2025",
+      "normalized_value": "2025-08"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Dec 2024",
+      "normalized_value": "2024-12"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Jun 2024",
+      "normalized_value": "2024-06"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Sep 2025",
+      "normalized_value": "2025-09"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Jan 2025",
+      "normalized_value": "2025-01"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Jun 2024",
+      "normalized_value": "2024-06"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "Data Analyst Intern",
+      "normalized_value": "Data Analyst Intern"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "Sri Ramakrishna Hospital",
+      "normalized_value": "Sri Ramakrishna Hospital"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "Software Engineering Intern",
+      "normalized_value": "Software Engineering Intern"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "Backend Development Intern",
+      "normalized_value": "Backend Development Intern"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "Benchmarrk",
+      "normalized_value": "Benchmarrk"
+    },
+    {
+      "field": "experience",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "Nexoris Solutions",
+      "normalized_value": "Nexoris Solutions"
+    },
+    {
+      "field": "full_name",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Nitish R",
+      "normalized_value": "Nitish R"
+    },
+    {
+      "field": "full_name",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "NITISH R",
+      "normalized_value": "Nitish R"
+    },
+    {
+      "field": "github",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "https://github.com/Nitish-Rajendran",
+      "normalized_value": "https://github.com/Nitish-Rajendran"
+    },
+    {
+      "field": "github",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "https://github.com/Nitish-Rajendran",
+      "normalized_value": "https://github.com/Nitish-Rajendran"
+    },
+    {
+      "field": "linkedin",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "https://linkedin.com/in/nitish--rajendran",
+      "normalized_value": "https://linkedin.com/in/nitish--rajendran"
+    },
+    {
+      "field": "linkedin",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "https://linkedin.com/in/nitish--rajendran",
+      "normalized_value": "https://linkedin.com/in/nitish--rajendran"
+    },
+    {
+      "field": "location",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Coimbatore, Tamil Nadu, India",
+      "normalized_value": {
+        "city": "Coimbatore",
+        "region": "Tamil Nadu",
+        "country": "IN"
+      }
+    },
+    {
+      "field": "phone",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "+91 9543696611",
+      "normalized_value": "+919543696611"
+    },
+    {
+      "field": "phone",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "+91 9543696611",
+      "normalized_value": "+919543696611"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Python",
+      "normalized_value": "Python"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "TensorFlow",
+      "normalized_value": "TensorFlow"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "BERT",
+      "normalized_value": "BERT"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "React",
+      "normalized_value": "React"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Node.js",
+      "normalized_value": "Node.js"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "PostgreSQL",
+      "normalized_value": "PostgreSQL"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Docker",
+      "normalized_value": "Docker"
+    },
+    {
+      "field": "skill",
+      "source": "csv",
+      "method": "structured_field",
+      "claim_confidence": 1.0,
+      "raw_value": "Git",
+      "normalized_value": "Git"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "Python",
+      "normalized_value": "Python"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "TensorFlow",
+      "normalized_value": "TensorFlow"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "BERT",
+      "normalized_value": "BERT"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "React",
+      "normalized_value": "React"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "Node.js",
+      "normalized_value": "Node.js"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "PostgreSQL",
+      "normalized_value": "PostgreSQL"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "Docker",
+      "normalized_value": "Docker"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.83,
+      "raw_value": "Git",
+      "normalized_value": "Git"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Java",
+      "normalized_value": "Java"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "JavaScript",
+      "normalized_value": "JavaScript"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "SQL",
+      "normalized_value": "SQL"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "C++",
+      "normalized_value": "C++"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Bash",
+      "normalized_value": "Bash"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "ResNet-50",
+      "normalized_value": "ResNet"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "NLP",
+      "normalized_value": "Natural Language Processing"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Computer Vision",
+      "normalized_value": "Computer Vision"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "YOLO",
+      "normalized_value": "YOLO"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Redux",
+      "normalized_value": "Redux"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Flask",
+      "normalized_value": "Flask"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "REST APIs",
+      "normalized_value": "REST APIs"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Webpack",
+      "normalized_value": "Webpack"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Streamlit",
+      "normalized_value": "Streamlit"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Postman",
+      "normalized_value": "Postman"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Ansible",
+      "normalized_value": "Ansible"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "AWS S3",
+      "normalized_value": "AWS S3"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "regex",
+      "claim_confidence": 0.68,
+      "raw_value": "Edge Deployment",
+      "normalized_value": "Edge Deployment"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "Python",
+      "normalized_value": "Python"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "TensorFlow",
+      "normalized_value": "TensorFlow"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "BERT",
+      "normalized_value": "BERT"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "PostgreSQL",
+      "normalized_value": "PostgreSQL"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "Python",
+      "normalized_value": "Python"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.63,
+      "raw_value": "Docker",
+      "normalized_value": "Docker"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "ResNet",
+      "normalized_value": "ResNet"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "Self-hosted",
+      "normalized_value": "Self-hosted"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "LLM",
+      "normalized_value": "Large Language Models"
+    },
+    {
+      "field": "skill",
+      "source": "resume_pdf",
+      "method": "context_inference",
+      "claim_confidence": 0.48,
+      "raw_value": "Bash",
+      "normalized_value": "Bash"
+    }
+  ],
+  "overall_confidence": 0.916
+}

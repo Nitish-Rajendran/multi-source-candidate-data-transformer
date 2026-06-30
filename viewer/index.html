@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidate Profile Viewer — Antigravity AI</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   CSS Custom Properties — single source for all theming
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.65);
+  --bg-card-hover: rgba(30, 41, 59, 0.70);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-border: rgba(255, 255, 255, 0.08);
+  --bg-glass-highlight: rgba(255, 255, 255, 0.06);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-accent: #38bdf8;
+
+  --accent-blue: #3b82f6;
+  --accent-cyan: #06b6d4;
+  --accent-purple: #8b5cf6;
+  --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+
+  --conf-high: #22c55e;
+  --conf-high-bg: rgba(34, 197, 94, 0.12);
+  --conf-mid: #eab308;
+  --conf-mid-bg: rgba(234, 179, 8, 0.12);
+  --conf-low: #ef4444;
+  --conf-low-bg: rgba(239, 68, 68, 0.12);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(255, 255, 255, 0.10);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px rgba(59,130,246,0.08);
+
+  --font-stack: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+                'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-med: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Reset & Base
+   ═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-stack);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated mesh background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59,130,246,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,92,246,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(6,182,212,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Layout
+   ═══════════════════════════════════════════════════════════════ */
+.app-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+@media (max-width: 768px) {
+  .app-container { padding: 1rem 0.75rem 3rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Header / Branding
+   ═══════════════════════════════════════════════════════════════ */
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: fadeSlideDown 0.6s var(--transition-slow) both;
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px; height: 56px;
+  background: var(--accent-gradient);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  box-shadow: 0 0 32px rgba(59,130,246,0.25);
+}
+.brand-icon svg { width: 28px; height: 28px; fill: #fff; }
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.app-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+  font-weight: 400;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   File Picker
+   ═══════════════════════════════════════════════════════════════ */
+.upload-zone {
+  position: relative;
+  border: 2px dashed var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color var(--transition-med), background var(--transition-med),
+              box-shadow var(--transition-med);
+  cursor: pointer;
+  animation: fadeSlideUp 0.5s var(--transition-slow) both;
+  animation-delay: 0.15s;
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+  border-color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.05);
+  box-shadow: 0 0 40px rgba(59,130,246,0.08);
+}
+
+.upload-zone svg {
+  width: 40px; height: 40px;
+  stroke: var(--text-muted);
+  margin-bottom: 0.75rem;
+  transition: stroke var(--transition-med);
+}
+.upload-zone:hover svg { stroke: var(--accent-blue); }
+
+.upload-zone .upload-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.upload-zone .upload-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-name-display {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-accent);
+  font-family: var(--font-mono);
+  display: none;
+}
+.file-name-display.visible { display: block; }
+
+/* ═══════════════════════════════════════════════════════════════
+   Error Banner
+   ═══════════════════════════════════════════════════════════════ */
+.error-banner {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  display: none;
+  animation: fadeSlideUp 0.3s ease both;
+}
+.error-banner.visible { display: flex; align-items: flex-start; gap: 0.75rem; }
+.error-banner svg { flex-shrink: 0; width: 20px; height: 20px; stroke: var(--conf-low); margin-top: 2px; }
+.error-banner .error-text { color: #fca5a5; font-size: 0.9rem; line-height: 1.5; }
+.error-banner .error-text strong { color: var(--conf-low); }
+
+/* ═══════════════════════════════════════════════════════════════
+   Profile Container
+   ═══════════════════════════════════════════════════════════════ */
+#profile-root {
+  margin-top: 2rem;
+  display: none;
+}
+#profile-root.visible { display: block; }
+
+/* Candidate header card */
+.candidate-header {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--bg-glass-border);
+  border-radius: var(--radius-xl);
+  padding: 2rem 2.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  animation: fadeSlideUp 0.5s ease both;
+}
+
+.candidate-header .name-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.candidate-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(59,130,246,0.2);
+}
+
+.candidate-name { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+.candidate-headline {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 0.25rem;
+}
+.candidate-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  word-break: break-all;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Section Cards (glassmorphism)
+   ═══════════════════════════════════════════════════════════════ */
+.section-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--bg-glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-med), border-color var(--transition-med);
+  animation: fadeSlideUp 0.4s ease both;
+}
+.section-card:hover {
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  border-color: var(--border-light);
+}
+
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.section-title .section-icon {
+  width: 18px; height: 18px;
+  stroke: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Data Tables
+   ═══════════════════════════════════════════════════════════════ */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.data-table th, .data-table td {
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.data-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.data-table td {
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.data-table tbody tr {
+  transition: background var(--transition-fast);
+}
+.data-table tbody tr:hover {
+  background: var(--bg-glass-highlight);
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Key-value pair rows */
+.kv-table .kv-key {
+  width: 180px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.kv-table .kv-value {
+  color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Confidence Badges
+   ═══════════════════════════════════════════════════════════════ */
+.conf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.conf-badge.high   { color: var(--conf-high); background: var(--conf-high-bg); }
+.conf-badge.mid    { color: var(--conf-mid);  background: var(--conf-mid-bg); }
+.conf-badge.low    { color: var(--conf-low);  background: var(--conf-low-bg); }
+
+.conf-badge .conf-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.conf-badge.high .conf-dot { background: var(--conf-high); }
+.conf-badge.mid  .conf-dot { background: var(--conf-mid); }
+.conf-badge.low  .conf-dot { background: var(--conf-low); }
+
+/* Large confidence display (overall) */
+.overall-conf {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  border: 1px solid var(--bg-glass-border);
+}
+
+.overall-conf .conf-score {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.overall-conf .conf-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.overall-conf.high .conf-score { color: var(--conf-high); }
+.overall-conf.mid  .conf-score { color: var(--conf-mid); }
+.overall-conf.low  .conf-score { color: var(--conf-low); }
+
+/* Progress bar for confidence */
+.conf-bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.conf-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.conf-bar-fill.high { background: var(--conf-high); }
+.conf-bar-fill.mid  { background: var(--conf-mid); }
+.conf-bar-fill.low  { background: var(--conf-low); }
+
+/* ═══════════════════════════════════════════════════════════════
+   Provenance Toggle (info icon)
+   ═══════════════════════════════════════════════════════════════ */
+.prov-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.10);
+  border: 1px solid rgba(56, 189, 248, 0.20);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.prov-toggle:hover {
+  background: rgba(56, 189, 248, 0.20);
+  border-color: rgba(56, 189, 248, 0.40);
+  transform: scale(1.1);
+}
+.prov-toggle svg {
+  width: 12px; height: 12px;
+  stroke: var(--text-accent);
+}
+
+.prov-detail {
+  display: none;
+  animation: fadeIn 0.2s ease both;
+}
+.prov-detail.open { display: table-row; }
+.prov-detail td {
+  padding: 0 0.85rem 0.75rem !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.prov-inner-table {
+  width: 100%;
+  background: rgba(56, 189, 248, 0.03);
+  border: 1px solid rgba(56, 189, 248, 0.08);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border-collapse: collapse;
+}
+.prov-inner-table th {
+  background: rgba(56, 189, 248, 0.06);
+  color: var(--text-accent);
+  font-size: 0.7rem;
+  padding: 0.4rem 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+.prov-inner-table td {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.6rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.prov-inner-table tbody tr:last-child td { border-bottom: none; }
+.prov-inner-table .prov-raw { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+
+/* No provenance label */
+.prov-none {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 0.5rem 0.75rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Skills pills
+   ═══════════════════════════════════════════════════════════════ */
+.skill-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.source-tag {
+  font-size: 0.7rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--accent-purple);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Links section
+   ═══════════════════════════════════════════════════════════════ */
+a.profile-link {
+  color: var(--text-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  word-break: break-all;
+}
+a.profile-link:hover { color: #7dd3fc; text-decoration: underline; }
+
+.null-value {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Staggered animation delays */
+.section-card:nth-child(1)  { animation-delay: 0.05s; }
+.section-card:nth-child(2)  { animation-delay: 0.10s; }
+.section-card:nth-child(3)  { animation-delay: 0.15s; }
+.section-card:nth-child(4)  { animation-delay: 0.20s; }
+.section-card:nth-child(5)  { animation-delay: 0.25s; }
+.section-card:nth-child(6)  { animation-delay: 0.30s; }
+.section-card:nth-child(7)  { animation-delay: 0.35s; }
+.section-card:nth-child(8)  { animation-delay: 0.40s; }
+.section-card:nth-child(9)  { animation-delay: 0.45s; }
+.section-card:nth-child(10) { animation-delay: 0.50s; }
+
+/* ═══════════════════════════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .candidate-header { padding: 1.25rem; }
+  .section-card { padding: 1rem 1.15rem; }
+  .kv-table .kv-key { width: 130px; }
+  .candidate-name { font-size: 1.25rem; }
+  .overall-conf .conf-score { font-size: 1.5rem; }
+  .data-table th, .data-table td { padding: 0.45rem 0.5rem; font-size: 0.82rem; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Scrollbar styling
+   ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ═════════ Header ═════════ -->
+  <header class="app-header">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+    <h1>Candidate Profile Viewer</h1>
+    <p>Multi-Source Candidate Data Transformer — Visual Inspector</p>
+  </header>
+
+  <!-- ═════════ File Upload ═════════ -->
+  <div class="upload-zone" id="upload-zone">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="17 8 12 3 7 8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+    </svg>
+    <div class="upload-label">Drop a canonical or projected JSON file here</div>
+    <div class="upload-hint">or click to browse — .json files only</div>
+    <input type="file" id="file-input" accept=".json,application/json" />
+    <div class="file-name-display" id="file-name"></div>
+  </div>
+
+  <!-- ═════════ Error Banner ═════════ -->
+  <div class="error-banner" id="error-banner">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <div class="error-text" id="error-text"></div>
+  </div>
+
+  <!-- ═════════ Profile Root ═════════ -->
+  <div id="profile-root"></div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   Profile Viewer — all logic self-contained
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  // ── DOM refs ──────────────────────────────────────────────────
+  const fileInput   = document.getElementById('file-input');
+  const uploadZone  = document.getElementById('upload-zone');
+  const fileNameEl  = document.getElementById('file-name');
+  const errorBanner = document.getElementById('error-banner');
+  const errorText   = document.getElementById('error-text');
+  const profileRoot = document.getElementById('profile-root');
+
+  // ── SVG icon helpers ──────────────────────────────────────────
+  const icons = {
+    info:       '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+    user:       '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    mail:       '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,7 12,13 2,7"/></svg>',
+    mapPin:     '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    link:       '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+    zap:        '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    briefcase:  '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+    graduation: '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>',
+    shield:     '<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  };
+
+  // ── Utilities ─────────────────────────────────────────────────
+  function esc(s) {
+    if (s === null || s === undefined) return '';
+    const d = document.createElement('div');
+    d.textContent = String(s);
+    return d.innerHTML;
+  }
+
+  function confClass(v) {
+    if (typeof v !== 'number' || isNaN(v)) return 'low';
+    if (v >= 0.8) return 'high';
+    if (v >= 0.5) return 'mid';
+    return 'low';
+  }
+
+  function confBadge(v) {
+    if (v === null || v === undefined) return '';
+    const cls = confClass(v);
+    return '<span class="conf-badge ' + cls + '"><span class="conf-dot"></span>' +
+           (typeof v === 'number' ? v.toFixed(2) : esc(v)) + '</span>';
+  }
+
+  function nullSpan(v) {
+    return (v === null || v === undefined || v === '') ? '<span class="null-value">—</span>' : esc(v);
+  }
+
+  function linkOrNull(url, label) {
+    if (!url) return '<span class="null-value">—</span>';
+    return '<a class="profile-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label || url) + '</a>';
+  }
+
+  function initials(name) {
+    if (!name) return '?';
+    return name.split(/\s+/).slice(0, 2).map(function(w){ return w[0] || ''; }).join('').toUpperCase();
+  }
+
+  // ── Provenance lookup ─────────────────────────────────────────
+  function getProvenance(data, fieldName) {
+    var prov = data.provenance;
+    if (!Array.isArray(prov)) return [];
+    return prov.filter(function(p) { return p.field === fieldName; })
+               .sort(function(a, b) { return (b.claim_confidence || 0) - (a.claim_confidence || 0); });
+  }
+
+  // Also look for _confidence sidecar keys in projected output
+  function getConfidenceSidecar(data, key) {
+    var ck = key + '_confidence';
+    if (ck in data) return data[ck];
+    return null;
+  }
+
+  // ── Provenance info button + hidden row ───────────────────────
+  var provCounter = 0;
+  function provToggleBtn(data, fieldName) {
+    var claims = getProvenance(data, fieldName);
+    var sidecar = getConfidenceSidecar(data, fieldName);
+    if (claims.length === 0 && sidecar === null) return '';
+    provCounter++;
+    var id = 'prov-' + provCounter;
+    return ' <span class="prov-toggle" data-target="' + id + '" title="Show provenance">' + icons.info + '</span>' +
+           '<template data-prov-id="' + id + '">' + buildProvTable(claims, sidecar) + '</template>';
+  }
+
+  function buildProvTable(claims, sidecar) {
+    var html = '';
+    if (claims.length > 0) {
+      html += '<table class="prov-inner-table"><thead><tr><th>Source</th><th>Method</th><th>Confidence</th><th>Raw Value</th><th>Normalized</th></tr></thead><tbody>';
+      claims.forEach(function(c) {
+        html += '<tr>';
+        html += '<td>' + esc(c.source) + '</td>';
+        html += '<td>' + esc(c.method) + '</td>';
+        html += '<td>' + confBadge(c.claim_confidence) + '</td>';
+        html += '<td class="prov-raw" title="' + esc(c.raw_value) + '">' + esc(c.raw_value) + '</td>';
+        html += '<td>' + esc(typeof c.normalized_value === 'object' ? JSON.stringify(c.normalized_value) : c.normalized_value) + '</td>';
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+    if (sidecar !== null) {
+      html += '<div style="margin-top:0.4rem;font-size:0.8rem;color:var(--text-secondary);">Sidecar confidence: ' + confBadge(sidecar) + '</div>';
+    }
+    return html;
+  }
+
+  // ── Section builders ──────────────────────────────────────────
+
+  function buildCandidateHeader(data) {
+    var html = '<div class="candidate-header">';
+    html += '<div class="name-row">';
+    html += '<div class="candidate-avatar">' + esc(initials(data.full_name)) + '</div>';
+    html += '<div>';
+    html += '<div class="candidate-name">' + esc(data.full_name || 'Unknown Candidate') + provToggleBtn(data, 'full_name') + '</div>';
+    if (data.headline) {
+      html += '<div class="candidate-headline">' + esc(data.headline) + provToggleBtn(data, 'headline') + '</div>';
+    }
+    html += '<div class="candidate-id">ID: ' + esc(data.candidate_id || '—') + '</div>';
+    html += '</div></div></div>';
+    return html;
+  }
+
+  function buildBasicInfo(data) {
+    var rows = [
+      ['Candidate ID', esc(data.candidate_id), 'candidate_id'],
+      ['Full Name', esc(data.full_name), 'full_name'],
+      ['Headline', nullSpan(data.headline), 'headline'],
+      ['Years of Experience', data.years_experience !== null && data.years_experience !== undefined ? esc(data.years_experience) : '<span class="null-value">—</span>', 'years_experience'],
+    ];
+    var html = '<div class="section-card"><div class="section-title">' + icons.user + ' Basic Info</div>';
+    html += '<table class="data-table kv-table"><tbody>';
+    rows.forEach(function(r) {
+      html += '<tr><td class="kv-key">' + r[0] + '</td><td class="kv-value">' + r[1] + provToggleBtn(data, r[2]) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function buildContact(data) {
+    var emails = data.emails || [];
+    var phones = data.phones || [];
+    if (emails.length === 0 && phones.length === 0) return '';
+
+    var html = '<div class="section-card"><div class="section-title">' + icons.mail + ' Contact</div>';
+    html += '<table class="data-table kv-table"><tbody>';
+    if (emails.length > 0) {
+      html += '<tr><td class="kv-key">Emails</td><td class="kv-value">' +
+              emails.map(function(e){ return '<a class="profile-link" href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join(', ') +
+              provToggleBtn(data, 'emails') + '</td></tr>';
+    }
+    if (phones.length > 0) {
+      html += '<tr><td class="kv-key">Phones</td><td class="kv-value">' +
+              phones.map(function(p){ return esc(p); }).join(', ') +
+              provToggleBtn(data, 'phones') + '</td></tr>';
+    }
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function buildLocation(data) {
+    var loc = data.location;
+    if (!loc || typeof loc !== 'object') return '';
+    if (!loc.city && !loc.region && !loc.country) return '';
+
+    var html = '<div class="section-card"><div class="section-title">' + icons.mapPin + ' Location</div>';
+    html += '<table class="data-table kv-table"><tbody>';
+    ['city', 'region', 'country'].forEach(function(k) {
+      html += '<tr><td class="kv-key">' + k.charAt(0).toUpperCase() + k.slice(1) + '</td><td class="kv-value">' + nullSpan(loc[k]) + provToggleBtn(data, 'location.' + k) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function buildLinks(data) {
+    var links = data.links;
+    if (!links || typeof links !== 'object') return '';
+    var hasAny = links.linkedin || links.github || links.portfolio || (links.other && links.other.length > 0);
+    if (!hasAny) return '';
+
+    var html = '<div class="section-card"><div class="section-title">' + icons.link + ' Links</div>';
+    html += '<table class="data-table kv-table"><tbody>';
+    html += '<tr><td class="kv-key">LinkedIn</td><td class="kv-value">' + linkOrNull(links.linkedin) + provToggleBtn(data, 'links.linkedin') + '</td></tr>';
+    html += '<tr><td class="kv-key">GitHub</td><td class="kv-value">' + linkOrNull(links.github) + provToggleBtn(data, 'links.github') + '</td></tr>';
+    html += '<tr><td class="kv-key">Portfolio</td><td class="kv-value">' + linkOrNull(links.portfolio) + provToggleBtn(data, 'links.portfolio') + '</td></tr>';
+    if (links.other && links.other.length > 0) {
+      html += '<tr><td class="kv-key">Other</td><td class="kv-value">' +
+              links.other.map(function(u){ return linkOrNull(u); }).join('<br>') +
+              provToggleBtn(data, 'links.other') + '</td></tr>';
+    }
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function buildSkills(data) {
+    var skills = data.skills;
+    if (!Array.isArray(skills) || skills.length === 0) return '';
+
+    var html = '<div class="section-card"><div class="section-title">' + icons.zap + ' Skills (' + skills.length + ')</div>';
+    html += '<table class="data-table"><thead><tr><th>Skill</th><th>Confidence</th><th>Sources</th><th></th></tr></thead><tbody>';
+    skills.forEach(function(s) {
+      html += '<tr>';
+      html += '<td>' + esc(s.name) + '</td>';
+      html += '<td>' + confBadge(s.confidence) + '</td>';
+      html += '<td><div class="skill-sources">' + (s.sources || []).map(function(src) { return '<span class="source-tag">' + esc(src) + '</span>'; }).join('') + '</div></td>';
+      html += '<td>' + provToggleBtn(data, 'skills') + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function buildExperience(data) {
+    var exp = data.experience;
+    if (!Array.isArray(exp) || exp.length === 0) return '';
+
+    var html = '<div class="section-card"><div class="section-title">' + icons.briefcase + ' Experience (' + exp.length + ')</div>';
+    html += '<table class="data-table"><thead><tr><th>Company</th><th>Title</th><th>Start</th><th>End</th><th>Summary</th><th></th></tr></thead><tbody>';
+    exp.forEach(function(e) {
+      html += '<tr>';
+      html += '<td>' + esc(e.company) + '</td>';
+      html += '<td>' + esc(e.title) + '</td>';
+      html += '<td>' + nullSpan(e.start) + '</td>';
+      html += '<td>' + nullSpan(e.end) + '</td>';
+      html += '<td>' + nullSpan(e.summary) + '</td>';
+      html += '<td>' + provToggleBtn(data, 'experience') + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function buildEducation(data) {
+    var edu = data.education;
+    if (!Array.isArray(edu) || edu.length === 0) return '';
+
+    var html = '<div class="section-card"><div class="section-title">' + icons.graduation + ' Education (' + edu.length + ')</div>';
+    html += '<table class="data-table"><thead><tr><th>Institution</th><th>Degree</th><th>Field</th><th>End Year</th><th></th></tr></thead><tbody>';
+    edu.forEach(function(e) {
+      html += '<tr>';
+      html += '<td>' + esc(e.institution) + '</td>';
+      html += '<td>' + nullSpan(e.degree) + '</td>';
+      html += '<td>' + nullSpan(e.field) + '</td>';
+      html += '<td>' + nullSpan(e.end_year) + '</td>';
+      html += '<td>' + provToggleBtn(data, 'education') + '</td>';
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  function buildOverallConfidence(data) {
+    if (data.overall_confidence === null || data.overall_confidence === undefined) return '';
+    var v = data.overall_confidence;
+    var cls = confClass(v);
+    var pct = Math.round(v * 100);
+    var html = '<div class="section-card"><div class="section-title">' + icons.shield + ' Overall Confidence</div>';
+    html += '<div class="overall-conf ' + cls + '">';
+    html += '<div class="conf-score">' + (typeof v === 'number' ? v.toFixed(2) : esc(v)) + '</div>';
+    html += '<div style="flex:1">';
+    html += '<div class="conf-label">Composite confidence score across all sources</div>';
+    html += '<div class="conf-bar-track" style="margin-top:0.5rem"><div class="conf-bar-fill ' + cls + '" style="width:0%" data-target-width="' + pct + '%"></div></div>';
+    html += '</div>';
+    html += '</div></div>';
+    return html;
+  }
+
+  // ── Build projected / unknown-schema fields ───────────────────
+  function buildExtraFields(data) {
+    var knownKeys = new Set([
+      'candidate_id', 'full_name', 'emails', 'phones', 'location',
+      'links', 'headline', 'years_experience', 'skills', 'experience',
+      'education', 'provenance', 'overall_confidence'
+    ]);
+    var extras = Object.keys(data).filter(function(k) {
+      return !knownKeys.has(k) && !k.endsWith('_confidence');
+    });
+    if (extras.length === 0) return '';
+
+    var html = '<div class="section-card"><div class="section-title">' + icons.zap + ' Additional Fields</div>';
+    html += '<table class="data-table kv-table"><tbody>';
+    extras.forEach(function(k) {
+      var v = data[k];
+      var display = '';
+      if (v === null || v === undefined) {
+        display = '<span class="null-value">—</span>';
+      } else if (typeof v === 'object') {
+        display = '<code style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-secondary);word-break:break-all;">' + esc(JSON.stringify(v)) + '</code>';
+      } else {
+        display = esc(v);
+      }
+      var sidecar = getConfidenceSidecar(data, k);
+      html += '<tr><td class="kv-key">' + esc(k) + '</td><td class="kv-value">' + display;
+      if (sidecar !== null) html += ' ' + confBadge(sidecar);
+      html += provToggleBtn(data, k) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    return html;
+  }
+
+  // ── Master render ─────────────────────────────────────────────
+  function renderProfile(data) {
+    provCounter = 0; // reset
+    var html = '';
+    html += buildCandidateHeader(data);
+    html += buildBasicInfo(data);
+    html += buildContact(data);
+    html += buildLocation(data);
+    html += buildLinks(data);
+    html += buildSkills(data);
+    html += buildExperience(data);
+    html += buildEducation(data);
+    html += buildOverallConfidence(data);
+    html += buildExtraFields(data);
+
+    profileRoot.innerHTML = html;
+    profileRoot.classList.add('visible');
+
+    // Wire up provenance toggles
+    wireProvToggles();
+
+    // Animate confidence bar
+    requestAnimationFrame(function() {
+      var bars = profileRoot.querySelectorAll('.conf-bar-fill[data-target-width]');
+      bars.forEach(function(b) {
+        requestAnimationFrame(function() {
+          b.style.width = b.getAttribute('data-target-width');
+        });
+      });
+    });
+  }
+
+  function wireProvToggles() {
+    profileRoot.querySelectorAll('.prov-toggle').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var targetId = btn.getAttribute('data-target');
+        var existing = document.getElementById(targetId);
+        if (existing) {
+          existing.classList.toggle('open');
+          return;
+        }
+        // Find the template
+        var tmpl = document.querySelector('template[data-prov-id="' + targetId + '"]');
+        if (!tmpl) return;
+
+        // Find the closest <tr> or block container
+        var parentTr = btn.closest('tr');
+        if (parentTr) {
+          var detailRow = document.createElement('tr');
+          detailRow.className = 'prov-detail open';
+          detailRow.id = targetId;
+          var colCount = parentTr.querySelectorAll('td, th').length || 1;
+          detailRow.innerHTML = '<td colspan="' + colCount + '">' + tmpl.innerHTML + '</td>';
+          parentTr.parentNode.insertBefore(detailRow, parentTr.nextSibling);
+        } else {
+          // fallback: insert a div after the toggle
+          var detailDiv = document.createElement('div');
+          detailDiv.className = 'prov-detail open';
+          detailDiv.id = targetId;
+          detailDiv.style.marginTop = '0.5rem';
+          detailDiv.innerHTML = tmpl.innerHTML;
+          btn.parentNode.insertBefore(detailDiv, btn.nextSibling);
+        }
+      });
+    });
+  }
+
+  // ── Error display ─────────────────────────────────────────────
+  function showError(title, message) {
+    errorText.innerHTML = '<strong>' + esc(title) + '</strong><br>' + esc(message);
+    errorBanner.classList.add('visible');
+    profileRoot.classList.remove('visible');
+    profileRoot.innerHTML = '';
+  }
+
+  function hideError() {
+    errorBanner.classList.remove('visible');
+    errorText.innerHTML = '';
+  }
+
+  // ── File handling ─────────────────────────────────────────────
+  function handleFile(file) {
+    hideError();
+    if (!file) return;
+
+    fileNameEl.textContent = file.name;
+    fileNameEl.classList.add('visible');
+
+    if (!file.name.toLowerCase().endsWith('.json') && file.type !== 'application/json') {
+      showError('Invalid file type', 'Please select a .json file. Received: ' + (file.type || file.name));
+      return;
+    }
+
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var text = e.target.result;
+        if (!text || text.trim() === '') {
+          showError('Empty file', 'The selected file contains no data.');
+          return;
+        }
+        var data = JSON.parse(text);
+        if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+          showError('Invalid JSON structure', 'Expected a JSON object ({}), but received ' +
+                    (Array.isArray(data) ? 'an array' : typeof data) + '.');
+          return;
+        }
+        renderProfile(data);
+      } catch (err) {
+        showError('JSON Parse Error', err.message || 'Could not parse the JSON file.');
+      }
+    };
+    reader.onerror = function() {
+      showError('File Read Error', 'Could not read the selected file. Please try again.');
+    };
+    reader.readAsText(file);
+  }
+
+  // ── Event listeners ───────────────────────────────────────────
+  fileInput.addEventListener('change', function() {
+    if (fileInput.files && fileInput.files[0]) {
+      handleFile(fileInput.files[0]);
+    }
+  });
+
+  // Drag & drop
+  uploadZone.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    uploadZone.classList.add('dragover');
+  });
+  uploadZone.addEventListener('dragleave', function() {
+    uploadZone.classList.remove('dragover');
+  });
+  uploadZone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  // Global error handler — never a blank white screen
+  window.addEventListener('error', function(e) {
+    showError('Unexpected Error', (e.message || 'An unknown error occurred.') +
+              (e.filename ? ' (' + e.filename + ':' + e.lineno + ')' : ''));
+  });
+  window.addEventListener('unhandledrejection', function(e) {
+    showError('Unexpected Error', e.reason ? String(e.reason) : 'An unhandled promise rejection occurred.');
+  });
+
+})();
+</script>
+</body>
+</html>
